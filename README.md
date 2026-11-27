@@ -13,8 +13,7 @@ Install from Open VSX in Cursor, Windsurf, VSCodium, Positron or any VS Code-com
 - `deny.toml`: `[advisories]` (vulnerability, unmaintained, yanked, notice, ignore list), `[licenses]` (allow, deny, copyleft, unlicensed, confidence threshold), `[bans]` (multiple-versions, wildcards, deny and skip crates), and `[sources]` (unknown-registry, unknown-git, allow-registry, allow-git).
 - `rust-toolchain.toml`: `[toolchain]` channel, profile, components (`rustfmt`, `clippy`, `rust-src`), compilation targets, and local path overrides.
 - `clippy.toml` and `.clippy.toml`: `msrv`, `cognitive-complexity-threshold`, `too-many-arguments-threshold`, `disallowed-methods`, `disallowed-types`, `disallowed-macros`, and `doc-valid-idents`.
-- `Cross.toml`: `[build]` default-target, `pre-build` hooks, passthrough env vars, and `[target.<triple>]` container images, `zig`, and `xargo` flags.
-- `.cargo/config.toml`: `[build]` targets, `rustflags`, and job counts, `[net]` offline and git-fetch settings, `[source]` vendoring and registry mirrors, `[target.<triple>]` linkers and runners, and `[env]` overrides.
+- `Cross.toml` and `.cargo/config.toml`: `[build]` default targets, `rustflags`, `pre-build` hooks, container images, `[net]` offline and git-fetch settings, `[source]` vendoring and registry mirrors, and `[target.<triple>]` linkers/runners.
 - Any matching file via the Command Palette or Explorer context menu, with nothing to install and zero cloud or CLI calls.
 
 ## The free part
