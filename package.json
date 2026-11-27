@@ -1,0 +1,287 @@
+{
+  "name": "zovo-rust-deny-config-viewer",
+  "displayName": "Rust Cargo Deny & Config View",
+  "description": "Inspect deny.toml, rust-toolchain.toml, clippy.toml, Cross.toml and .cargo/config.toml offline: license policies, crate bans, toolchains and hygiene audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/rust-deny-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/rust-deny-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/rust-deny-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "rust",
+    "cargo-deny",
+    "deny.toml",
+    "rust-toolchain",
+    "clippy",
+    "cross",
+    "cargo",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-rustdeny.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-rustdeny.viewer",
+        "displayName": "Rust Cargo Deny & Config View",
+        "selector": [
+          { "filenamePattern": "deny.toml" },
+          { "filenamePattern": "rust-toolchain.toml" },
+          { "filenamePattern": "clippy.toml" },
+          { "filenamePattern": ".clippy.toml" },
+          { "filenamePattern": "Cross.toml" },
+          { "filenamePattern": "**/.cargo/config.toml" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoRustdeny.openWith",
+        "title": "Open in Rust Cargo Deny & Config View",
+        "category": "Rust Cargo Deny & Config View",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoRustdeny.openSample",
+        "title": "Open the Sample deny.toml",
+        "category": "Rust Cargo Deny & Config View"
+      },
+      {
+        "command": "zovoRustdeny.openWalkthrough",
+        "title": "Get Started",
+        "category": "Rust Cargo Deny & Config View"
+      },
+      {
+        "command": "zovoRustdeny.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Rust Cargo Deny & Config View"
+      },
+      {
+        "command": "zovoRustdeny.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Rust Cargo Deny & Config View"
+      },
+      {
+        "command": "zovoRustdeny.auditRustPolicy",
+        "title": "Audit Rust policy & toolchain (Pro, 1 free try)",
+        "category": "Rust Cargo Deny & Config View"
+      },
+      {
+        "command": "zovoRustdeny.diffRustConfigs",
+        "title": "Compare two Rust configs (Pro, 1 free try)",
+        "category": "Rust Cargo Deny & Config View"
+      },
+      {
+        "command": "zovoRustdeny.exportRustInventory",
+        "title": "Export Rust config inventory (Pro, 1 free try)",
+        "category": "Rust Cargo Deny & Config View"
+      },
+      {
+        "command": "zovoRustdeny.zovoPro.auditRustPolicy",
+        "title": "Zovo Pro: Audit Rust policy & toolchain"
+      },
+      {
+        "command": "zovoRustdeny.zovoPro.diffRustConfigs",
+        "title": "Zovo Pro: Compare two Rust configs"
+      },
+      {
+        "command": "zovoRustdeny.zovoPro.exportRustInventory",
+        "title": "Zovo Pro: Export Rust config inventory"
+      },
+      {
+        "command": "zovoRustdeny.zovoTitle.auditRustPolicy",
+        "title": "Zovo Pro: Audit Rust policy & toolchain"
+      },
+      {
+        "command": "zovoRustdeny.zovoTitle.diffRustConfigs",
+        "title": "Zovo Pro: Compare two Rust configs"
+      },
+      {
+        "command": "zovoRustdeny.zovoTitle.exportRustInventory",
+        "title": "Zovo Pro: Export Rust config inventory"
+      },
+      {
+        "command": "zovoRustdeny.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustdeny.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustdeny.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustdeny.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustdeny.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustdeny.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRustdeny.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoRustdeny.zovoTitle.auditRustPolicy",
+          "when": "activeCustomEditorId == 'zovo-rustdeny.viewer' && config.zovoRustdeny.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRustdeny.zovoTitle.diffRustConfigs",
+          "when": "activeCustomEditorId == 'zovo-rustdeny.viewer' && config.zovoRustdeny.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRustdeny.zovoTitle.exportRustInventory",
+          "when": "activeCustomEditorId == 'zovo-rustdeny.viewer' && config.zovoRustdeny.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoRustdeny.openWith",
+          "when": "resourceFilename =~ /^(deny\\.toml|rust-toolchain\\.toml|\\.?clippy\\.toml|Cross\\.toml|config\\.toml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoRustdeny.zovoPro.auditRustPolicy",
+          "when": "resourceFilename =~ /^(deny\\.toml|rust-toolchain\\.toml|\\.?clippy\\.toml|Cross\\.toml|config\\.toml)$/i && !explorerResourceIsFolder && config.zovoRustdeny.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRustdeny.zovoPro.diffRustConfigs",
+          "when": "resourceFilename =~ /^(deny\\.toml|rust-toolchain\\.toml|\\.?clippy\\.toml|Cross\\.toml|config\\.toml)$/i && !explorerResourceIsFolder && config.zovoRustdeny.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRustdeny.zovoPro.exportRustInventory",
+          "when": "resourceFilename =~ /^(deny\\.toml|rust-toolchain\\.toml|\\.?clippy\\.toml|Cross\\.toml|config\\.toml)$/i && !explorerResourceIsFolder && config.zovoRustdeny.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoRustdeny.auditRustPolicy", "when": "config.zovoRustdeny.showProTools" },
+        { "command": "zovoRustdeny.diffRustConfigs", "when": "config.zovoRustdeny.showProTools" },
+        { "command": "zovoRustdeny.exportRustInventory", "when": "config.zovoRustdeny.showProTools" },
+        { "command": "zovoRustdeny.zovoPro.auditRustPolicy", "when": "false" },
+        { "command": "zovoRustdeny.zovoPro.diffRustConfigs", "when": "false" },
+        { "command": "zovoRustdeny.zovoPro.exportRustInventory", "when": "false" },
+        { "command": "zovoRustdeny.zovoTitle.auditRustPolicy", "when": "false" },
+        { "command": "zovoRustdeny.zovoTitle.diffRustConfigs", "when": "false" },
+        { "command": "zovoRustdeny.zovoTitle.exportRustInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Rust Cargo Deny & Config View",
+      "properties": {
+        "zovoRustdeny.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Rust policy and toolchain config files up to this size open in Rust Cargo Deny & Config View."
+        },
+        "zovoRustdeny.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed policy rules, toolchain targets, Clippy settings and Cargo flags shown on one page."
+        },
+        "zovoRustdeny.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (policy audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoRustdeny.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Rust config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoRustdeny.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.rustdeny.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoRustdeny.start",
+        "title": "Get started with Rust Cargo Deny & Config View",
+        "description": "Inspect deny.toml, rust-toolchain.toml, clippy.toml, Cross.toml and .cargo/config.toml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Rust cargo-deny or toolchain config file",
+            "description": "Click any deny.toml, rust-toolchain.toml, clippy.toml, Cross.toml or .cargo/config.toml file in the Explorer, or run Open in Rust Cargo Deny & Config View.\n[Open the sample deny.toml](command:zovoRustdeny.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A deny.toml file open in the viewer showing advisory policies, SPDX license rules, crate bans and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoRustdeny.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
